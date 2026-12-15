@@ -37,7 +37,7 @@ TripPlanResponse（JSON 契约与原 Python 版一致）
 | 后端 | JDK 17 · Spring Boot 4.2 · Spring AI 2.1（spring-ai-bom + spring-ai-alibaba-bom） |
 | 模型 | 阿里云百炼（OpenAI 兼容模式），默认 `deepseek-v4.1-flash-1017` |
 | 地图 | 高德 Web 服务 API（POI / 地理编码 / 天气） |
-| 前端 | Vue 3 + TypeScript + Vite + 高德 JS API 2.0 |
+| 前端 | Vue 3 + TypeScript + Vite + 高德 JS API 2.0（不在本仓库，见下方「前端」一节） |
 
 ## 🚀 快速开始
 
@@ -57,14 +57,17 @@ mvn spring-boot:run          # 或 IDEA 直接启动 TripPlannerApplication
 
 ### 前端
 
+前端代码不在本仓库，请从 [hello-agents](https://github.com/datawhalechina/hello-agents) 主仓库获取（`code/chapter13/helloagents-trip-planner/frontend`）：
+
 ```bash
-cd frontend
+git clone https://github.com/datawhalechina/hello-agents.git
+cd hello-agents/code/chapter13/helloagents-trip-planner/frontend
 npm install
 cp .env.example .env         # 填入 VITE_AMAP_WEB_JS_KEY（高德控制台申请 Web端(JS API) 类型 Key）
 npm run dev                  # 浏览器打开 http://localhost:5173
 ```
 
-> 前端请求地址默认指向 `http://localhost:8080`，如端口不同请修改 `src/services/api.ts`。
+> 启动前两处调整：`src/services/api.ts` 的请求地址改为 `http://localhost:8080`（原版指向 Python 后端的 8000 端口）；本仓库后端需先启动。
 
 ## 📡 API
 
